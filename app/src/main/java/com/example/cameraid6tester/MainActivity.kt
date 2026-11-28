@@ -152,31 +152,43 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun openLogicalId6() {
-        append("")
-        append("=== MENCOBA OPEN CAMERA ID 6 ===")
-        try {
-            manager.openCamera(requestedId, cameraHandler!!, object : CameraDevice.StateCallback() {
+    
+private fun openLogicalId6() {
+    append("")
+    append("=== MENCOBA OPEN CAMERA ID 6 ===")
+
+    try {
+        manager.openCamera(
+            requestedId,
+            object : CameraDevice.StateCallback() {
+
                 override fun onOpened(camera: CameraDevice) {
                     append("OPEN BERHASIL: Camera ID ${camera.id}")
                     append("Ini membuktikan ID 6 bisa dibuka oleh aplikasi ini.")
                     camera.close()
                 }
+
                 override fun onDisconnected(camera: CameraDevice) {
                     append("DISCONNECTED: ${camera.id}")
                     camera.close()
                 }
+
                 override fun onError(camera: CameraDevice, error: Int) {
                     append("OPEN ERROR callback: id=${camera.id}, error=$error")
                     camera.close()
                 }
-            })
-            append("Permintaan openCamera(ID 6) dikirim. Tunggu hasil callback.")
-        } catch (e: Exception) {
-            append("OPEN GAGAL: ${e.javaClass.simpleName}: ${e.message}")
-            append("Jika ID 6 tidak ada di cameraIdList, Camera2 publik biasanya menolak ID tersebut.")
-        }
+            },
+            cameraHandler!!
+        )
+
+        append("Permintaan openCamera(ID 6) dikirim. Tunggu hasil callback.")
+
+    } catch (e: Exception) {
+        append("OPEN GAGAL: ${e.javaClass.simpleName}: ${e.message}")
+        append("Jika ID 6 tidak ada di cameraIdList, Camera2 publik biasanya menolak ID tersebut.")
     }
+}
+
 
     override fun onDestroy() {
         super.onDestroy()
